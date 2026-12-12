@@ -13,11 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Creare Studio — Service Catalogue',
+  title: 'Service Catalogue & Pricing Manager',
   description:
     'Standalone fullstack prototype for managing service packages and publishing fixed-scope pricing.',
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{

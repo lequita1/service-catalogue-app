@@ -54,7 +54,6 @@ export default function HomePage() {
     }
   }, []);
 
-
   useEffect(() => {
     const fetchTimeout = setTimeout(() => {
       fetchPackages(role);
@@ -62,6 +61,15 @@ export default function HomePage() {
 
     return () => clearTimeout(fetchTimeout);
   }, [role, fetchPackages]);
+
+  function switchRole(nextRole: Role) {
+    setRole(nextRole);
+    setDrawerOpen(false);
+    setEditingPackage(null);
+    setSelectedCategory('All');
+    setStatusFilter('all');
+    setSearchQuery('');
+  }
 
   async function handleTogglePublish(pkg: ServicePackage) {
     const nextState = !pkg.isPublished;
@@ -154,25 +162,18 @@ export default function HomePage() {
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-[#E2DDD3] bg-[#F6F4EF]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#181715] text-white">
-              <span className="font-mono text-sm font-bold tracking-tighter">
-                CS<span className="text-[#C84B31]">.</span>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-base font-bold tracking-tight text-[#181715] sm:text-lg">
+                Service Catalogue & Pricing Manager
+              </h1>
+              <span className="rounded border border-[#D8D2C7] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#57534E]">
+                Rate Card
               </span>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight text-[#181715]">
-                  Creare Studio
-                </h1>
-                <span className="rounded border border-[#D8D2C7] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#57534E]">
-                  Rate Card
-                </span>
-              </div>
-              <p className="text-xs text-[#57534E]">
-                Service Catalogue & Pricing Manager
-              </p>
-            </div>
+            <p className="text-xs text-[#57534E]">
+              Manage fixed-scope service packages and published pricing
+            </p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -180,7 +181,7 @@ export default function HomePage() {
             <div className="flex items-center rounded-lg border border-[#D8D2C7] bg-[#EAE6DD] p-1">
               <button
                 type="button"
-                onClick={() => setRole('admin')}
+                onClick={() => switchRole('admin')}
                 className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   role === 'admin'
                     ? 'bg-white text-[#181715] shadow-xs'
@@ -192,11 +193,11 @@ export default function HomePage() {
                     role === 'admin' ? 'bg-[#C84B31]' : 'bg-[#A8A29E]'
                   }`}
                 />
-                Studio Admin
+                Admin Mode
               </button>
               <button
                 type="button"
-                onClick={() => setRole('public')}
+                onClick={() => switchRole('public')}
                 className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   role === 'public'
                     ? 'bg-white text-[#181715] shadow-xs'
@@ -293,7 +294,7 @@ export default function HomePage() {
               </span>
             </div>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#181715] sm:text-3xl">
-              Fixed-scope studio services & pricing
+              Fixed-scope services & pricing
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#57534E]">
               Client-facing catalogue view. Unpublished drafts and editing
@@ -390,7 +391,7 @@ export default function HomePage() {
               {packages.length === 0
                 ? role === 'admin'
                   ? 'Click "New Package" above to create a service offering and publish its price.'
-                  : 'Switch to Studio Admin mode to publish draft packages or add new offerings.'
+                  : 'Switch to Admin Mode to publish draft packages or add new offerings.'
                 : 'Clear your search query or switch back to all categories.'}
             </p>
             {packages.length > 0 ? (

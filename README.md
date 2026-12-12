@@ -1,4 +1,4 @@
-# Creare Studio — Service Catalogue Prototype (FS-018)
+# Service Catalogue Prototype (FS-018)
 
 A standalone fullstack prototype for managing service packages and publishing fixed-scope pricing, built for a simulated studio environment with role-separated views, dual-layer input validation, and persistent local storage.
 
