@@ -1,9 +1,13 @@
 import { promises as fs } from 'fs';
+import os from 'os';
 import path from 'path';
 import { ServicePackage } from '@/types/service-package';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const DATA_FILE = path.join(DATA_DIR, 'packages.json');
+const LOCAL_DATA_FILE = path.join(process.cwd(), 'data', 'packages.json');
+const SERVERLESS_DATA_FILE = path.join(
+  os.tmpdir(),
+  'service-catalogue-packages.json'
+);
 
 const SEED_PACKAGES: ServicePackage[] = [
   {
@@ -63,26 +67,32 @@ const SEED_PACKAGES: ServicePackage[] = [
   },
 ];
 
-async function ensureDataFile(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+function getDataFilePath(): string {
+  return process.env.VERCEL ? SERVERLESS_DATA_FILE : LOCAL_DATA_FILE;
+}
+
+async function ensureDataFile(): Promise<string> {
+  const filePath = getDataFilePath();
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
   try {
-    await fs.access(DATA_FILE);
+    await fs.access(filePath);
   } catch {
     await fs.writeFile(
-      DATA_FILE,
+      filePath,
       JSON.stringify(SEED_PACKAGES, null, 2),
       'utf-8'
     );
   }
+  return filePath;
 }
 
 export async function readPackages(): Promise<ServicePackage[]> {
-  await ensureDataFile();
-  const raw = await fs.readFile(DATA_FILE, 'utf-8');
+  const filePath = await ensureDataFile();
+  const raw = await fs.readFile(filePath, 'utf-8');
   return JSON.parse(raw) as ServicePackage[];
 }
 
 export async function writePackages(packages: ServicePackage[]): Promise<void> {
-  await ensureDataFile();
-  await fs.writeFile(DATA_FILE, JSON.stringify(packages, null, 2), 'utf-8');
+  const filePath = await ensureDataFile();
+  await fs.writeFile(filePath, JSON.stringify(packages, null, 2), 'utf-8');
 }
