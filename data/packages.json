@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pkg-1796973398209",
+    "name": "ALaldawlda",
+    "category": "awdawdaw",
+    "price": 1000,
+    "billingCycle": "One-time",
+    "description": "12adawdawdwaw",
+    "isPublished": true,
+    "updatedAt": "2026-12-11T07:16:59.946Z"
+  },
+  {
+    "id": "pkg-1796973240253",
+    "name": "Full Stack Sprint",
+    "category": "Web Development",
+    "price": 499,
+    "billingCycle": "Monthly",
+    "description": "bimbimbambam",
+    "isPublished": true,
+    "updatedAt": "2026-12-11T07:14:00.253Z"
+  },
+  {
+    "id": "pkg-101",
+    "name": "Starter Landing Page",
+    "category": "Web Development",
+    "price": 450,
+    "billingCycle": "One-time",
+    "description": "Responsive single-page marketing site with contact form integration and basic SEO setup.",
+    "isPublished": true,
+    "updatedAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "pkg-102",
+    "name": "Growth Brand Identity Kit",
+    "category": "Design",
+    "price": 750,
+    "billingCycle": "One-time",
+    "description": "Logo suite, typography system, color palette, and social media templates for emerging teams.",
+    "isPublished": true,
+    "updatedAt": "2026-12-10T10:30:00.000Z"
+  },
+  {
+    "id": "pkg-103",
+    "name": "Monthly Care & Security Retainer",
+    "category": "Maintenance",
+    "price": 180,
+    "billingCycle": "Monthly",
+    "description": "Weekly backups, dependency updates, uptime monitoring, and 4 hours of content edits.",
+    "isPublished": true,
+    "updatedAt": "2026-12-10T11:15:00.000Z"
+  },
+  {
+    "id": "pkg-104",
+    "name": "Custom E-Commerce Storefront",
+    "category": "Web Development",
+    "price": 1600,
+    "billingCycle": "One-time",
+    "description": "Full product catalogue, checkout workflow, and inventory dashboard tailored for retail brands.",
+    "isPublished": true,
+    "updatedAt": "2026-12-11T07:14:44.046Z"
+  },
+  {
+    "id": "pkg-105",
+    "name": "Technical Architecture Audit",
+    "category": "Consulting",
+    "price": 320,
+    "billingCycle": "One-time",
+    "description": "Codebase health review, performance bottleneck report, and prioritized roadmap.",
+    "isPublished": false,
+    "updatedAt": "2026-12-11T08:45:00.000Z"
+  }
+]
